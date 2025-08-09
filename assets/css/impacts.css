@@ -1,89 +1,61 @@
-/* SECCIÓN IMPACTS - Layout asimétrico con proporciones desiguales */
-/* Esta sección demuestra grid con columnas de diferentes tamaños (1:2 y 2:1) */
-/* A diferencia de implications (columnas iguales), aquí hay jerarquía visual */
 .impacts {
-  margin-top: 100px !important;          /* !important sobrescribe estilos - separación de sección anterior */
-  padding: 50px;                         /* Padding menor que implications (100px) - cada sección tiene su ritmo */
+  margin-top: 100px !important;
+  padding: 50px;
 }
 
-/* TÍTULO DE SECCIÓN - Más grande que implications, jerarquía tipográfica del proyecto */
-/* Banner: 70px → Impacts: 50px → Implications: 40px - escala descendente */
 .impacts__title {
-  color: #001122;                        /* Azul oscuro consistente - color principal de títulos */
-  font-size: 50px;                       /* Tamaño intermedio en la jerarquía del proyecto */
-  text-align: center;                    /* Centrado para simetría y foco de atención */
-  margin-bottom: 60px;                   /* Espaciado hacia contenido - crea respiración visual */
+  color: #001122;
+  font-size: 50px;
+  text-align: center;
+  margin-bottom: 60px;
 }
 
-/* CONTENIDO PRINCIPAL - Grid asimétrico 1:2 (33% vs 67%) */
-/* Técnica avanzada: proporciones desiguales crean layouts más dinámicos que 50/50 */
 .impacts__content {
-  display: grid;                         /* CSS Grid para layout bidimensional */
-  grid-template-columns: 1fr 2fr;       /* Columna 1: 1 fracción, Columna 2: 2 fracciones */
-  gap: 60px;                             /* Espaciado mayor que implications (50px) - jerarquía de spacing */
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
 }
-/* RESULTADO VISUAL: [33% contenido][67% contenido] - columna pequeña + columna grande */
 
-/* CONTENIDO INVERTIDO - Técnica de alternancia diferente a implications */
-/* En implications: se cambian items individuales, aquí se cambia toda la sección */
 .impacts__content--reversed {
-  margin-top: 50px;                      /* Separación entre sección normal y sección invertida */
-  grid-template-columns: 2fr 1fr;        /* Invierte proporción: [67% contenido][33% contenido] */
+  margin-top: 50px;
+  grid-template-columns: 2fr 1fr;
 }
-/* PATRÓN RESULTANTE: Sección 1: pequeño-grande | Sección 2: grande-pequeño */
-/* Esto crea ritmo visual alternado sin modificar HTML individual */
 
-/* ITEM INDIVIDUAL - Flexbox vertical para organizar imagen + texto */
-/* A diferencia de implications (imagen AL LADO de texto), aquí imagen ARRIBA de texto */
 .impacts__item {
-  display: flex;                         /* Flexbox para organización unidimensional */
-  flex-direction: column;                /* Apila elementos verticalmente: imagen → título → descripción */
-  gap: 30px;                             /* Espaciado interno entre imagen, título y descripción */
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
 }
-/* ESTRUCTURA RESULTANTE: [Imagen] ↓ [Título] ↓ [Descripción] en cada item */
 
-/* TÍTULOS DE ITEMS - Tipografía nivel 3 en jerarquía del proyecto */
-/* Jerarquía completa: Banner(70px) → Section(50px) → Item(24px) → Description(20px) */
 .impacts__item-title {
-  font-size: 24px;                       /* Tamaño para títulos de cards/items - legible pero no dominante */
-  color: #001122;                        /* Mismo azul que títulos principales - consistencia cromática */
+  font-size: 24px;
+  color: #001122;
 }
 
-/* DESCRIPCIONES - Texto secundario con tratamiento visual reducido */
 .impacts__description {
-  font-size: 20px;                       /* Ligeramente menor que título de item - jerarquía visual clara */
-  color: #888888;                        /* Gris medio - color secundario del proyecto para texto descriptivo */
+  font-size: 20px;
+  color: #888888;
 }
 
-/* CONTENEDOR DE IMAGEN - Dimensiones fijas para consistencia visual */
 .impacts__image {
-  width: 100%;                           /* Ancho completo del contenedor padre */
-  height: 15rem;                         /* Altura fija en rem - escalable con font-size del usuario */
+  width: 100%;
+  height: 15rem;
 }
-/* rem vs px: rem se adapta a preferencias de accesibilidad del usuario */
 
-/* IMAGEN OPTIMIZADA - Mismas técnicas que el resto del proyecto */
 .impacts__image img {
-  width: 100%;                           /* Llena completamente el contenedor */
-  height: 100%;                          /* Llena completamente el contenedor */
-  object-fit: cover;                     /* TÉCNICA CLAVE: mantiene proporción, recorta si necesario */
-  border-radius: 20px;                   /* Radio consistente con todo el proyecto - sistema de diseño */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
 }
-/* object-fit: cover asegura que las imágenes nunca se distorsionen */
 
-/* RESPONSIVE DESIGN - Colapso inteligente para móviles */
-@media screen and (width <=720px) {      /* Breakpoint estándar del proyecto (720px) */
+@media screen and (width <=720px) {
   
-  /* COLAPSO DE GRID - Ambas variantes (normal y reversed) colapsan igual */
   .impacts__content, .impacts__content--reversed {
-    grid-template-columns: 1fr;          /* De 2 columnas asimétricas → 1 columna */
+    grid-template-columns: 1fr;
   }
-  /* TÉCNICA: Selector múltiple aplica mismo estilo a ambas variantes */
-  /* RESULTADO: En móvil no hay diferencia entre normal y reversed */
 
-  /* OPTIMIZACIÓN DE ESPACIO - Reduce padding para pantallas pequeñas */
   .impacts {
-    padding: 20px;                       /* Padding mínimo en móvil (era 50px en desktop) */
+    padding: 20px;
   }
-  /* PROGRESSION: Desktop(50px) → Mobile(20px) - optimización de espacio disponible */
 }
