@@ -1,0 +1,96 @@
+/* TÍTULO DE SECCIÓN - Consistente con impacts.css en tamaño y espaciado */
+/* PATRÓN DEL PROYECTO: impacts y mitigants usan 50px, implications usa 40px */
+.mitigants__title {
+  color: #001122;                        /* Azul oscuro - color principal de títulos del proyecto */
+  font-size: 50px;                       /* Tamaño nivel 2 en jerarquía (Banner=70px, Sections=50px, Items=24px) */
+  text-align: center;                    /* Centrado para simetría visual y foco de atención */
+  margin-bottom: 60px;                   /* Espaciado hacia contenido - consistente con otras secciones */
+  margin-top: 100px;                     /* Separación de sección anterior - espaciado estándar del proyecto */
+}
+
+/* GRID AUTO-RESPONSIVE - Técnica avanzada que elimina necesidad de media queries */
+/* Esta es la implementación más sofisticada de responsive design del proyecto */
+.mitigants__content {
+  display: grid;                         /* CSS Grid para layout bidimensional */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));  /* FÓRMULA MÁGICA explicada abajo */
+  padding-inline: 20px;                  /* Padding horizontal moderno (logical property) */
+  gap: 60px;                             /* Espaciado entre cards - consistente con impacts */
+}
+
+/* DESGLOSE DE LA FÓRMULA MÁGICA:
+   repeat(auto-fit, minmax(300px, 1fr))
+   - repeat(): Repite un patrón de columnas
+   - auto-fit: Ajusta AUTOMÁTICAMENTE el número de columnas según espacio disponible
+   - minmax(300px, 1fr): Cada columna mínimo 300px, máximo 1 fracción igual
+   
+   COMPORTAMIENTO RESULTANTE:
+   - Pantalla 1200px: 3 columnas de ~400px cada una
+   - Pantalla 800px:  2 columnas de ~400px cada una  
+   - Pantalla 400px:  1 columna de ~400px
+   
+   ¡SIN MEDIA QUERIES! El grid se adapta automáticamente */
+
+/* CARD CONTAINER - Tarjeta con elevación visual usando box-shadow */
+/* Primer elemento del proyecto que usa diseño de "tarjetas elevadas" */
+.mitigants__item {
+  box-shadow: 0px -2px 20px 1px rgba(0,0,0,0.25);  /* Sombra que simula elevación sobre la superficie */
+  border-radius: 20px;                   /* Radio consistente con sistema de diseño del proyecto */
+}
+/* ANATOMÍA DE LA SOMBRA:
+   - 0px: Sin desplazamiento horizontal
+   - -2px: Sombra hacia arriba (efecto de "flotación")
+   - 20px: Difuminado (blur) - sombra suave, no dura
+   - 1px: Expansión - sombra ligeramente más grande que el elemento
+   - rgba(0,0,0,0.25): Negro semi-transparente (25% opacidad) */
+
+/* TIPOGRAFÍA DE TARJETA - Reutiliza sistema tipográfico del proyecto */
+/* Mismos valores que impacts.css - demuestra consistencia del sistema de diseño */
+.mitigants__item-title {
+  font-size: 24px;                       /* Tamaño estándar para títulos de items/cards */
+  color: #001122;                        /* Color principal - mismo que títulos de sección */
+}
+
+.mitigants__description {
+  font-size: 20px;                       /* Texto descriptivo - 4px menor que título para jerarquía */
+  color: #888888;                        /* Gris medio - color secundario del proyecto */
+}
+/* JERARQUÍA TIPOGRÁFICA COMPLETA DEL PROYECTO:
+   Banner título: 70px (#001122)
+   Section título: 50px (#001122)  
+   Card título: 24px (#001122)
+   Card descripción: 20px (#888888) */
+
+/* IMAGEN DE TARJETA - Dimensiones consistentes con impacts */
+.mitigants__image {
+  width: 100%;                           /* Ancho completo del contenedor padre */
+  height: 15rem;                         /* Altura fija idéntica a impacts - consistencia visual */
+}
+/* ALTURA FIJA vs AUTO: usar altura fija asegura que todas las cards tengan misma altura
+   independientemente del contenido de texto variable */
+
+/* IMAGEN OPTIMIZADA CON BORDER-RADIUS PARCIAL - Técnica avanzada */
+.mitigants__image img {
+  width: 100%;                           /* Llena completamente el contenedor */
+  height: 100%;                          /* Llena completamente el contenedor */
+  object-fit: cover;                     /* Técnica clave: mantiene proporción, recorta si necesario */
+  border-radius: 20px 20px 0 0;          /* SOLO esquinas superiores redondeadas - integración con card */
+}
+/* BORDER-RADIUS PARCIAL EXPLICADO:
+   20px 20px 0 0 = top-left top-right bottom-right bottom-left
+   - Top corners: 20px (integra con border-radius del contenedor)
+   - Bottom corners: 0px (esquinas rectas donde se une con contenido)
+   RESULTADO: Imagen integrada perfectamente en la tarjeta */
+
+/* CONTENIDO DE TARJETA - Espaciado interno generoso para legibilidad */
+.mitigants__item-content {
+  padding: 40px;                         /* Padding uniforme - crea respiración visual alrededor del texto */
+}
+/* ESTRUCTURA COMPLETA DE LA TARJETA:
+   ┌─ .mitigants__item (container con sombra y border-radius)
+   │  ┌─ .mitigants__image (altura fija 15rem)
+   │  │  └─ img (border-radius solo arriba)
+   │  └─ .mitigants__item-content (padding 40px)
+   │     ├─ .mitigants__item-title
+   │     └─ .mitigants__description
+   
+   RESULTADO VISUAL: Card elevada con imagen integrada y contenido espaciado */

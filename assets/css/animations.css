@@ -1,0 +1,72 @@
+/* ===== ANIMACIÓN SCROLL-TRIGGERED - TÉCNICA MODERNA CSS ===== */
+/* Esta es la implementación más avanzada del proyecto - usa APIs experimentales de CSS */
+
+/* CLASE PRINCIPAL DE ANIMACIÓN - Se aplica a elementos que deben animarse al aparecer */
+.reveal {
+  animation: reveal linear both;            /* Ejecuta la animación 'reveal' con timing lineal y fill-mode both */
+  animation-timeline: view();               /* EXPERIMENTAL: Vincula animación al scroll del viewport */
+  animation-range: entry 20% cover 40%;    /* EXPERIMENTAL: Define cuándo inicia y termina la animación */
+}
+
+/* DESGLOSE DE PROPIEDADES EXPERIMENTALES:
+   
+   animation-timeline: view()
+   - Reemplaza el tiempo tradicional (duration) por posición de scroll
+   - 'view()' significa que la animación se controla por la visibilidad del elemento
+   - Alternativa moderna a librerías como AOS (Animate On Scroll)
+   
+   animation-range: entry 20% cover 40%
+   - entry 20%: Animación INICIA cuando el elemento está 20% visible desde abajo
+   - cover 40%: Animación TERMINA cuando el elemento cubre 40% del viewport
+   - RESULTADO: Animación gradual mientras el elemento entra en pantalla
+   
+   animation: reveal linear both
+   - reveal: Nombre del keyframe (definido abajo)
+   - linear: Sin aceleración/desaceleración (progreso constante)
+   - both: Mantiene estilos del 0% antes de iniciar Y del 100% después de terminar */
+
+/* KEYFRAMES REVEAL - Define los estados inicial y final de la animación */
+/* Combina 3 transformaciones: opacidad, translación y escala */
+@keyframes reveal {
+  from {                                    /* Estado inicial (elemento no visible) */
+    opacity: 0;                             /* Completamente transparente */
+    translate: 0 100px;                     /* Desplazado 100px hacia abajo */
+    scale: 0.5;                             /* 50% del tamaño original */
+  }
+  /* ESTADO INICIAL EXPLICADO:
+     - opacity: 0 = invisible
+     - translate: 0 100px = movido hacia abajo (eje Y positivo)
+     - scale: 0.5 = mitad del tamaño
+     EFECTO VISUAL: Elemento pequeño, invisible y debajo de su posición final */
+
+  to {                                      /* Estado final (elemento completamente visible) */
+    opacity: 1;                             /* Completamente opaco */
+    translate: 0 0;                         /* En su posición original */
+    scale: 1;                               /* Tamaño original (100%) */
+  }
+  /* ESTADO FINAL EXPLICADO:
+     - opacity: 1 = completamente visible
+     - translate: 0 0 = posición original (sin desplazamiento)
+     - scale: 1 = tamaño original
+     EFECTO VISUAL: Elemento en su estado normal y posición final */
+}
+
+/* PROPIEDADES MODERNAS USADAS:
+   
+   translate vs transform: translateY()
+   - translate es más eficiente (no requiere transform)
+   - Sintaxis más simple: translate: x y vs transform: translateX() translateY()
+   
+   scale vs transform: scale()
+   - scale es propiedad independiente (mejor para animaciones)
+   - Permite animaciones más fluidas y control granular
+   
+   RESULTADO VISUAL COMPLETO:
+   1. Elemento inicia invisible, pequeño y desplazado hacia abajo
+   2. Mientras hace scroll, gradualmente se hace visible, crece y sube
+   3. Termina en su posición y tamaño natural cuando está 40% visible
+   
+   COMPATIBILIDAD:
+   - animation-timeline y animation-range son experimentales
+   - Funciona en Chrome 115+, Firefox 110+
+   - Fallback: Usar librerías como AOS para navegadores antiguos */

@@ -1,0 +1,35 @@
+
+.footer {
+   background-color: rgb(190, 147, 246); 
+   padding: 40px;
+   color:#fff;
+}
+
+.footer__container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer__socials{
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.footer__link {
+    color:#fff;
+    transition: 0.3s;
+}
+
+.footer__link:hover {
+    color:aqua;
+}
+
+@media screen and (width <= 720px) {
+    .footer__container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+}

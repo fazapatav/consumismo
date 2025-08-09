@@ -1,0 +1,108 @@
+/* SECCIÓN BANNER/HERO - Primera impresión de la página, debe captar atención inmediata */
+.banner {
+  margin-top: 50px !important;           /* !important sobrescribe otros estilos - separación del header */
+                                          /* NOTA: !important indica posible conflicto con .container */
+}
+
+/* TÍTULO PRINCIPAL - H1 del banner, elemento más importante de la jerarquía visual */
+.banner__title {
+  font-size: 70px;                       /* Tamaño grande para máximo impacto visual */
+  text-align: center;                     /* Centrado para equilibrio y foco de atención */
+  margin-bottom: 60px;                    /* Espaciado generoso hacia la imagen */
+}
+
+/* CONTENEDOR DE IMAGEN - Flexbox para centrar perfectamente la imagen hero */
+.banner__image {
+  padding: 20px;                          /* Espaciado interno alrededor de la imagen */
+  display: flex;                          /* Flexbox para control preciso de alineación */
+  align-items: center;                    /* Centra verticalmente la imagen */
+  justify-content: center;                /* Centra horizontalmente la imagen */
+}
+
+/* IMAGEN PRINCIPAL DEL BANNER - Foto hero con dimensiones y efectos visuales */
+.banner__image img {
+  width: 80%;                             /* 80% del contenedor - deja espacio respiratorio */
+  height: 30rem;                          /* Altura fija en unidades rem (escalable con font-size) */
+  object-fit: cover;                      /* CLAVE: Mantiene proporción, recorta si es necesario */
+  border-radius: 20px;                    /* Esquinas redondeadas modernas y suaves */
+}
+
+/* SUBTÍTULO/DESCRIPCIÓN - Texto secundario que complementa el título principal */
+.banner__subtitle {
+  color: #888888;                         /* Gris medio - menos prominente que el título */
+  margin: 0 auto;                         /* Centrado horizontal automático */
+  text-align: center;                     /* Texto centrado para mantener simetría */
+  width: 50%;                             /* Limita ancho para mejor legibilidad (líneas cortas) */
+  padding-inline: 10px;                   /* Padding horizontal moderno (logical property) */
+  margin-top: 20px;                       /* Separación de la imagen superior */
+}
+
+/* BOTÓN CALL-TO-ACTION (CTA) - Elemento más importante para conversión/acción */
+.banner__button {
+  box-shadow: 0px -2px 20px 1px rgba(0,0,0,0.25);  /* Sombra que da sensación de elevación */
+  border: none;                           /* Elimina borde por defecto de los botones */
+  outline: none;                          /* Elimina outline por defecto al hacer focus */
+  background-color: #000;                 /* Fondo negro sólido - alto contraste */
+  color: #FFF;                            /* Texto blanco - máxima legibilidad sobre negro */
+  border-radius: 8px;                     /* Esquinas ligeramente redondeadas */
+  padding: 15px;                          /* Espaciado interno generoso - área de clic grande */
+  font-weight: bold;                      /* Texto en negrita para destacar */
+  font-size: 18px;                        /* Tamaño de texto legible y prominente */
+  margin-top: 30px;                       /* Separación del contenido superior */
+  transition: 0.3s;                       /* Transición suave para todos los cambios */
+  cursor: pointer;                        /* Cursor de mano indica elemento interactivo */
+}
+
+/* ENLACE DENTRO DEL BOTÓN - Estilización del texto/enlace interno */
+.banner__button a {
+  color: #FFF;                            /* Color blanco heredado del botón padre */
+  transition: 0.3s;                       /* Transición suave para cambios de color */
+}
+
+/* HOVER EN ENLACE - Cambio de color cuando se hace hover en el enlace */
+.banner__button a:hover {
+  color: #000;                            /* Cambia a negro en hover (prepara inversión) */
+}
+
+/* HOVER EN BOTÓN - Efecto de inversión de colores del botón completo */
+.banner__button:hover {
+  background-color: #FFF;                 /* Fondo cambia de negro a blanco */
+  color: #000;                            /* Texto cambia de blanco a negro */
+}
+
+/* CONTENEDOR DEL BOTÓN - Flexbox para centrar el botón horizontalmente */
+.banner__container-button {
+  display: flex;                          /* Flexbox para control de alineación */
+  justify-content: center;                /* Centra el botón horizontalmente */
+}
+
+/* RESPONSIVE DESIGN - Adaptación para dispositivos móviles (720px y menores) */
+@media screen and (width <= 720px) {      /* Media query: pantallas pequeñas (móviles) */
+  
+  /* TÍTULO RESPONSIVO - Reduce tamaño para pantallas pequeñas */
+  .banner__title {
+    font-size: 35px;                      /* Mitad del tamaño desktop (70px → 35px) */
+    text-align: center;                   /* Mantiene centrado en móvil */
+  }
+
+  /* BANNER MÓVIL - Añade espacio entre elementos */
+  .banner {
+    gap: 30px;                            /* Espacio uniforme entre elementos flex/grid */
+  }
+
+  /* IMAGEN MÓVIL - Optimizada para pantallas pequeñas */
+  .banner__image img {
+    width: 90%;                           /* Más ancho en móvil (80% → 90%) */
+    height: auto;                         /* Altura automática - mantiene proporción */
+  }
+
+  /* CONTENEDOR IMAGEN MÓVIL - Elimina padding innecesario */
+  .banner__image {
+    padding: 0;                           /* Sin padding en móvil - aprovecha espacio */
+  }
+  
+  /* SUBTÍTULO MÓVIL - Usa todo el ancho disponible */
+  .banner__subtitle {
+    width: 100%;                          /* Ancho completo en móvil (50% → 100%) */
+  }
+}

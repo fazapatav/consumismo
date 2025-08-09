@@ -1,0 +1,39 @@
+@import './fonts/index.fonts.css';
+@import './header.css';
+@import './banner.css';     
+@import './footer.css';
+@import './implication.css';
+@import './impacts.css'; 
+@import './mitigants.css'; 
+@import './testimonials.css';   
+@import './animations.css';
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden ;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul{
+    list-style: none;
+}
+
+.container {
+    max-width: 1110px;
+    margin : 0 auto;
+}

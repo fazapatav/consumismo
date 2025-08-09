@@ -1,0 +1,122 @@
+/* SECCIÓN TESTIMONIALS - Última sección/* ESTRUCTURA INTERNA DEL TESTIMONIO - Flexbox para cita + autor */
+.testimonials__column {
+  display: flex;                         /* Flexbox container */
+  flex-direction: column;                /* Apila elementos verticalmente */
+  gap: 20px;                             /* Espaciado consistente entre blockquote y figcaption */
+}
+/* NOTA: Esta clase organiza el contenido textual del testimonio */s del footer, necesita margen inferior */
+.testimonials {
+  margin-bottom: 100px !important;       /* Separación hacia footer - !important sugiere conflicto con .container */
+}
+/* NOTA: Esta es la única sección que necesita margin-bottom porque es la última */
+
+/* TÍTULO DE SECCIÓN - Misma fórmula que impacts y mitigants */
+/* PATRÓN CONSISTENTE: margin-top(100px) + font-size(50px) + margin-bottom(60px) */
+.testimonials__title {
+  color: #001122;                        /* Azul oscuro - color principal del proyecto */
+  font-size: 50px;                       /* Tamaño nivel 2 - mismo que impacts y mitigants */
+  text-align: center;                    /* Centrado para simetría visual */
+  margin-bottom: 60px;                   /* Espaciado estándar hacia contenido */
+  margin-top: 100px;                     /* Separación estándar de sección anterior */
+}
+
+/* GRID FIJO DE 3 COLUMNAS - Diferente estrategia que mitigants (auto-fit) */
+/* Esta sección usa grid fijo porque necesita control preciso del layout */
+.testimonials__content {
+  display: grid;                         /* CSS Grid para layout bidimensional */
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas exactas e iguales (33.33% cada una) */
+  padding-inline: 20px;                  /* Padding horizontal - mismo que mitigants */
+  gap: 40px;                             /* Gap menor que mitigants(60px) - más densidad visual */
+}
+/* ¿POR QUÉ GRID FIJO EN LUGAR DE AUTO-FIT?
+   - Control preciso: Necesita exactamente 3 columnas en desktop
+   - Layout tipo masonry: Cada columna puede tener altura diferente
+   - Responsive manual: Usa media queries para control total del comportamiento */
+
+/* TARJETA DE TESTIMONIO - Combina técnicas de mitigants + estructura propia */
+.testimonials__item {
+  box-shadow: 0px -2px 20px 1px rgba(0,0,0,0.25);  /* Misma sombra que mitigants - consistencia visual */
+  border-radius: 20px;                   /* Radio estándar del proyecto */
+  padding: 40px;                         /* Padding interno - mismo que mitigants__item-content */
+  display: flex;                         /* Flexbox para organizar header + contenido */
+  flex-direction: column;                /* Apila: header del usuario arriba, testimonio abajo */
+  gap: 20px;                             /* Espaciado entre header y contenido del testimonio */
+}
+/* DIFERENCIA CON MITIGANTS: Aquí el padding está en el item, en mitigants en item-content */
+
+/* ESTRUCTURA INTERNA DEL TESTIMONIO - Flexbox para cita + autor */
+.testimonials__column {
+  display: flex;                         /* Flexbox container */
+  flex-direction: column;                /* Apila elementos verticalmente */
+  gap: 40px;                             /* Espaciado mayor entre header y blockquote */
+}
+/* NOTA: Esta clase organiza el contenido textual del testimonio */
+
+/* AVATAR DEL USUARIO - Imagen circular del perfil */
+.testimonials__profile {
+  width: 3rem;                           /* Tamaño fijo del contenedor */
+  height: 3rem;                          /* Cuadrado perfecto para imagen circular */
+}
+/* TÉCNICA: Contenedor cuadrado + border-radius 50% = círculo perfecto */
+
+/* IMAGEN DEL AVATAR - Técnica para imagen circular responsiva */
+.testimonials__profile img {
+  width: 100%;                           /* Ocupa todo el contenedor padre */
+  height: 100%;                          /* Mantiene proporción cuadrada */
+  object-fit: cover;                     /* Recorta imagen para mantener proporción */
+  border-radius: 50%;                    /* Convierte cuadrado en círculo */
+}
+/* TÉCNICA CLAVE: object-fit: cover evita distorsión en imágenes rectangulares */
+
+/* HEADER COMPLETO - Avatar + información del usuario */
+.testimonials__header {
+  display: flex;                         /* Flexbox para organizar avatar + info */
+  gap: 20px;                             /* Espaciado entre imagen de perfil y texto */
+}
+/* LAYOUT: [AVATAR] [NOMBRE + CARGO] - flexbox permite alineación fácil */
+
+/* INFORMACIÓN DEL USUARIO - Nombre y cargo/descripción */
+.testimonials__info {
+  display: flex;                         /* Flexbox container */
+  flex-direction: column;                /* Apila nombre arriba, cargo abajo */
+}
+/* ORGANIZACIÓN: Permite alinear verticalmente nombre y descripción */
+
+/* NOMBRE DEL USUARIO - Estilo destacado */
+.testimonials__info strong {
+  font-size: 20px;                       /* Tamaño mayor para destacar el nombre */
+  font-weight: 700;                      /* Peso bold para importancia */
+}
+/* JERARQUÍA VISUAL: El nombre debe ser el elemento más prominente del header */
+
+/* CARGO/DESCRIPCIÓN DEL USUARIO - Información secundaria */
+.testimonials__info span {
+  font-size: 16px;                       /* Tamaño menor que el nombre */
+  color: #888888;                        /* Color gris para indicar información secundaria */
+}
+/* JERARQUÍA: Color más claro indica menor importancia que el nombre */
+
+/* TEXTO DEL TESTIMONIO - Contenido principal de la cita */
+.testimonials__data {
+  color: #666666;                        /* Color gris oscuro para legibilidad */
+  font-size: 18px;                       /* Tamaño de lectura cómoda */
+}
+/* SEMÁNTICA: Este texto va dentro de <blockquote> para citas */
+
+/* ===== DISEÑO RESPONSIVO ===== */
+
+/* TABLET/LAPTOP (1045px y menos) - Grid de 3 columnas a 2 columnas */
+@media screen and (width <=1045px) {
+  .testimonials__content {
+    grid-template-columns: repeat(2, 1fr);  /* De 3 columnas fijas a 2 columnas */
+  }
+}
+/* BREAKPOINT ESTRATÉGICO: 1045px permite mantener 2 columnas en tablets */
+
+/* MÓVIL (720px y menos) - Colapso a una sola columna */
+@media screen and (width <=720px) {
+  .testimonials__content {
+    grid-template-columns: 1fr;            /* Una sola columna para móviles */
+  }
+}
+/* ESTRATEGIA MÓVIL: Apilamiento vertical para mejor legibilidad en pantallas pequeñas */
